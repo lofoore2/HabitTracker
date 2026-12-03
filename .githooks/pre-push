@@ -1,0 +1,9 @@
+#!/bin/sh
+echo "pre-push: запуск unit-тестов..."
+dotnet test HabitTracker.Tests --nologo --verbosity quiet
+if [ $? -ne 0 ]; then
+  echo "Тесты не пройдены. Push отменён."
+  exit 1
+fi
+echo "Тесты пройдены."
+exit 0
