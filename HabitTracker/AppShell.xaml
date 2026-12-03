@@ -4,11 +4,25 @@
        xmlns:pages="clr-namespace:HabitTracker.Pages"
        x:Class="HabitTracker.AppShell"
        Shell.FlyoutBehavior="Disabled"
-       Title="Трекер привычек">
+       Title="Трекер привычек"
+       Shell.BackgroundColor="{AppThemeBinding Light={StaticResource AppCardColor},
+                                               Dark={StaticResource AppCardColorDark}}"
+       Shell.ForegroundColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                               Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TitleColor="{AppThemeBinding Light={StaticResource AppInkColor},
+                                          Dark={StaticResource AppInkColorDark}}"
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource AppCardColor},
+                                                     Dark={StaticResource AppCardColorDark}}"
+       Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                                     Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource AppPrimaryColor},
+                                                Dark={StaticResource AppPrimaryColorDark}}"
+       Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource AppMutedTextColor},
+                                                     Dark={StaticResource AppMutedTextColorDark}}">
     <TabBar>
-        <ShellContent Title="Привычки" Route="habits"
+        <ShellContent Title="Привычки" Route="habits" Icon="tab_habits.png"
                       ContentTemplate="{DataTemplate pages:HabitsPage}" />
-        <ShellContent Title="Статистика" Route="stats"
+        <ShellContent Title="Статистика" Route="stats" Icon="tab_stats.png"
                       ContentTemplate="{DataTemplate pages:StatisticsPage}" />
     </TabBar>
 </Shell>

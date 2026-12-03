@@ -2,13 +2,38 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
+   
+    <x:String x:Key="AppFont">Comic Sans MS</x:String>
+
     <Style x:Key="PageStyle" TargetType="ContentPage">
         <Setter Property="BackgroundColor"
                 Value="{AppThemeBinding Light={StaticResource AppBackgroundColor},
                                         Dark={StaticResource AppBackgroundColorDark}}" />
     </Style>
 
+   
+    <Style x:Key="PageHeaderLabelStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+        <Setter Property="FontSize" Value="{StaticResource HeroFontSize}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="TextColor"
+                Value="{AppThemeBinding Light={StaticResource AppInkColor},
+                                        Dark={StaticResource AppInkColorDark}}" />
+    </Style>
+
+    <Style x:Key="HeroRuleStyle" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="HeightRequest" Value="3" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 2" />
+        <Setter Property="Background" Value="{StaticResource AppHeroBrush}" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
     <Style x:Key="TitleLabelStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource TitleFontSize}" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor"
@@ -16,7 +41,16 @@
                                         Dark={StaticResource AppTextColorDark}}" />
     </Style>
 
+    <Style x:Key="CardTitleLabelStyle" TargetType="Label" BasedOn="{StaticResource TitleLabelStyle}">
+        <Setter Property="FontSize" Value="17" />
+    </Style>
+
+    <Style x:Key="EmptyTitleStyle" TargetType="Label" BasedOn="{StaticResource TitleLabelStyle}">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+    </Style>
+
     <Style x:Key="BodyLabelStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="TextColor"
@@ -25,6 +59,7 @@
     </Style>
 
     <Style x:Key="SecondaryLabelStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource SecondaryFontSize}" />
         <Setter Property="TextColor"
                 Value="{AppThemeBinding Light={StaticResource AppMutedTextColor},
@@ -44,6 +79,7 @@
     </Style>
 
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="BackgroundColor"
                 Value="{AppThemeBinding Light={StaticResource AppPrimaryColor},
                                         Dark={StaticResource AppPrimaryColorDark}}" />
@@ -53,6 +89,28 @@
         <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.88" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.72" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Opacity" Value="0.45" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
@@ -71,6 +129,71 @@
         <Setter Property="BorderColor" Value="{StaticResource AppDangerColor}" />
     </Style>
 
+    
+    <Style x:Key="SmallButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="FontSize" Value="{StaticResource SecondaryFontSize}" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="WidthRequest" Value="{StaticResource SmallButtonWidth}" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+    </Style>
+
+    <Style x:Key="SmallSecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="FontSize" Value="{StaticResource SecondaryFontSize}" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="WidthRequest" Value="{StaticResource SmallButtonWidth}" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+    </Style>
+
+    <Style x:Key="SmallActionButtonStyle" TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+        <Setter Property="FontSize" Value="{StaticResource SecondaryFontSize}" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="HorizontalOptions" Value="End" />
+    </Style>
+
+    <Style x:Key="CardDeleteButtonStyle" TargetType="Button" BasedOn="{StaticResource DangerButtonStyle}">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="WidthRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="HorizontalOptions" Value="End" />
+    </Style>
+
+  
+    <Style x:Key="StepButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+        <Setter Property="FontSize" Value="20" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="WidthRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+
+    
+    <Style x:Key="ChipButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
+        <Setter Property="FontSize" Value="{StaticResource SecondaryFontSize}" />
+        <Setter Property="Padding" Value="{StaticResource ChipPadding}" />
+        <Setter Property="HeightRequest" Value="{StaticResource ChipHeight}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="BackgroundColor"
+                Value="{AppThemeBinding Light={StaticResource AppChipColor},
+                                        Dark={StaticResource AppChipColorDark}}" />
+        <Setter Property="BorderColor"
+                Value="{AppThemeBinding Light={StaticResource AppBorderColor},
+                                        Dark={StaticResource AppBorderColorDark}}" />
+        <Setter Property="TextColor"
+                Value="{AppThemeBinding Light={StaticResource AppMutedTextColor},
+                                        Dark={StaticResource AppMutedTextColorDark}}" />
+    </Style>
+
+    <Style x:Key="MiniProgressStyle" TargetType="ProgressBar">
+        <Setter Property="WidthRequest" Value="88" />
+        <Setter Property="HeightRequest" Value="7" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <Style x:Key="HabitCardStyle" TargetType="Border">
         <Setter Property="BackgroundColor"
                 Value="{AppThemeBinding Light={StaticResource AppCardColor},
@@ -79,9 +202,30 @@
                 Value="{AppThemeBinding Light={StaticResource AppBorderColor},
                                         Dark={StaticResource AppBorderColorDark}}" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
         <Setter Property="Padding" Value="{StaticResource CardPadding}" />
         <Setter Property="Margin" Value="{StaticResource CardMargin}" />
+    </Style>
+
+    <Style x:Key="StreakChipStyle" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 10" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="BackgroundColor"
+                Value="{AppThemeBinding Light={StaticResource AppChipColor},
+                                        Dark={StaticResource AppChipColorDark}}" />
+    </Style>
+
+    <Style x:Key="EmptyPanelStyle" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="Padding" Value="24" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="Background"
+                Value="{AppThemeBinding Light={StaticResource AppEmptyBrush},
+                                        Dark={StaticResource AppEmptyBrushDark}}" />
     </Style>
 
     <Style x:Key="ErrorBannerStyle" TargetType="Border" BasedOn="{StaticResource HabitCardStyle}">
@@ -98,6 +242,7 @@
     </Style>
 
     <Style x:Key="EntryStyle" TargetType="Entry">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
         <Setter Property="TextColor"
                 Value="{AppThemeBinding Light={StaticResource AppTextColor},
@@ -107,8 +252,16 @@
                                         Dark={StaticResource AppMutedTextColorDark}}" />
     </Style>
 
-    <!-- Editor и Entry — разные типы, BasedOn между ними нельзя -->
+    <Style x:Key="GoalEntryStyle" TargetType="Entry" BasedOn="{StaticResource EntryStyle}">
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="{StaticResource TitleFontSize}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="WidthRequest" Value="86" />
+        <Setter Property="HeightRequest" Value="{StaticResource MinTouchSize}" />
+    </Style>
+
     <Style x:Key="EditorStyle" TargetType="Editor">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
         <Setter Property="TextColor"
                 Value="{AppThemeBinding Light={StaticResource AppTextColor},
@@ -119,6 +272,7 @@
     </Style>
 
     <Style x:Key="PickerStyle" TargetType="Picker">
+        <Setter Property="FontFamily" Value="{StaticResource AppFont}" />
         <Setter Property="FontSize" Value="{StaticResource BodyFontSize}" />
         <Setter Property="TextColor"
                 Value="{AppThemeBinding Light={StaticResource AppTextColor},

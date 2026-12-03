@@ -6,20 +6,20 @@ public static class HabitIcons
 
     public static readonly IReadOnlyList<(string Key, string Glyph, string Title)> All = new[]
     {
-        ("water", "💧", "Вода"),
-        ("run",   "🏃", "Бег"),
-        ("book",  "📚", "Чтение"),
-        ("yoga",  "🧘", "Медитация"),
-        ("sleep", "💤", "Сон"),
-        ("food",  "🥗", "Питание"),
-        ("write", "✍️", "Письмо"),
-        ("music", "🎸", "Музыка"),
+        ("water",  "💧", "Вода"),
+        ("run",    "🏃", "Бег"),
+        ("book",   "📚", "Чтение"),
+        ("yoga",   "🧘", "Медитация"),
+        ("sleep",  "💤", "Сон"),
+        ("food",   "🥗", "Питание"),
+        ("write",  "✍️", "Письмо"),
+        ("music",  "🎸", "Музыка"),
     };
 
     public static readonly IReadOnlyList<PickerOption> Options =
         All.Select(i => new PickerOption(i.Key, $"{i.Glyph} {i.Title}")).ToList();
 
-    // Неизвестный ключ -> значение по умолчанию (устойчивость к испорченным данным)
+    // Неизвестный ключ -> значение по умолчанию (устойчивость к старым данным в БД)
     public static string GetGlyph(string? key)
     {
         foreach (var item in All)
@@ -57,11 +57,21 @@ public static class HabitColors
     }
 }
 
+// Цель остаётся настраиваемой: диапазон 1…365, пресеты — быстрый выбор
 public static class HabitGoals
 {
     public const int Default = 21;
-    public static readonly int[] All = { 7, 14, 21, 30, 66, 100 };
+    public const int Min = 1;
+    public const int Max = 365;
 
-    public static readonly IReadOnlyList<PickerOption> Options =
-        All.Select(g => new PickerOption(g.ToString(), HabitTexts.DaysText(g))).ToList();
+    public static readonly int[] Presets = { 7, 14, 21, 30, 66, 100 };
+
+    public static bool IsValid(int days) => days >= Min && days <= Max;
+
+    public static int Clamp(int days)
+    {
+        if (days < Min) return Min;
+        if (days > Max) return Max;
+        return days;
+    }
 }

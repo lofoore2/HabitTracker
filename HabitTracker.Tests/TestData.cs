@@ -2,7 +2,7 @@ using HabitTracker.Core;
 
 namespace HabitTracker.Tests;
 
-// Единое место создания объектов для тестов (как в работе №12)
+
 public static class TestData
 {
     public static readonly DateTime Today = new DateTime(2027, 3, 10);
@@ -27,8 +27,8 @@ public static class TestData
     public static NewHabit Request(
         string name = "Пить воду",
         string description = "",
-        string icon = "water",
-        string color = "blue",
-        int goal = 21)
+        string icon = HabitIcons.Default,
+        string color = HabitColors.Default,
+        int goal = HabitGoals.Default)
         => new(name, description, icon, color, goal);
 }

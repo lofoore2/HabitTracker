@@ -32,6 +32,8 @@ public class HabitsViewModel : PageViewModel
         _addCommand = new Command(async () => await AddAsync(), () => !_isNavigating);
         _markCommand = new Command<HabitCardModel>(async card => await MarkAsync(card));
         _deleteCommand = new Command<HabitCardModel>(async card => await DeleteAsync(card));
+
+        Habits.CollectionChanged += (_, _) => NotifyListState();
     }
 
     public ObservableCollection<HabitCardModel> Habits { get; } = new();
@@ -52,11 +54,23 @@ public class HabitsViewModel : PageViewModel
     }
 
     public bool HasSummary => SummaryText.Length > 0;
+    public bool HasHabits => Habits.Count > 0;
 
-    
+   
+    public bool IsEmpty => !IsLoading && !HasError && Habits.Count == 0;
+
+    public string EmptyText => HabitTexts.EmptyList;
+
+    private void NotifyListState()
+    {
+        OnPropertyChanged(nameof(IsEmpty));
+        OnPropertyChanged(nameof(HasHabits));
+    }
+
     public async Task LoadAsync()
     {
         IsLoading = true;
+        NotifyListState();
         await RunSafeAsync(async () =>
         {
             var habits = await _service.GetAllAsync();
@@ -75,6 +89,7 @@ public class HabitsViewModel : PageViewModel
             }
         }, HabitTexts.LoadFailed);
         IsLoading = false;
+        NotifyListState();
     }
 
     private async Task AddAsync()
@@ -103,7 +118,7 @@ public class HabitsViewModel : PageViewModel
         var error = await RunSafeAsync(async () =>
         {
             var result = await _service.MarkCompletedTodayAsync(card.Id);
-            card.Update(result.Habit, _clock.Today);   // обновляем только эту карточку
+            card.Update(result.Habit, _clock.Today);
             Resort();
             UpdateSummary();
 
@@ -118,6 +133,7 @@ public class HabitsViewModel : PageViewModel
 
         if (error == HabitErrorKind.NotFound)
             await LoadAsync();
+        NotifyListState();
     }
 
     private async Task DeleteAsync(HabitCardModel? card)
@@ -140,6 +156,7 @@ public class HabitsViewModel : PageViewModel
 
         if (error == HabitErrorKind.NotFound)
             await LoadAsync();
+        NotifyListState();
     }
 
     private void UpdateSummary()

@@ -31,13 +31,31 @@ public class HabitValidatorTests
             Assert.Throws<HabitException>(() => HabitValidator.Validate(request));
     }
 
+    
     [Theory]
-    [InlineData("нет_такой", "blue", 21)]
-    [InlineData("water", "нет_такого", 21)]
-    [InlineData("water", "blue", 10)]
-    public void Validate_UnknownKeys_Rejected(string icon, string color, int goal)
+    [InlineData(1, true)]
+    [InlineData(5, true)]
+    [InlineData(10, true)]
+    [InlineData(21, true)]
+    [InlineData(365, true)]
+    [InlineData(0, false)]
+    [InlineData(-3, false)]
+    [InlineData(366, false)]
+    public void Validate_GoalRange(int goal, bool valid)
+    {
+        var request = TestData.Request(goal: goal);
+        if (valid)
+            HabitValidator.Validate(request);
+        else
+            Assert.Throws<HabitException>(() => HabitValidator.Validate(request));
+    }
+
+    [Theory]
+    [InlineData("нет_такой", "blue")]
+    [InlineData("target", "нет_такого")]
+    public void Validate_UnknownKeys_Rejected(string icon, string color)
         => Assert.Throws<HabitException>(() =>
-            HabitValidator.Validate(TestData.Request(icon: icon, color: color, goal: goal)));
+            HabitValidator.Validate(TestData.Request(icon: icon, color: color)));
 
     [Fact]
     public void Validate_WhitespaceName_Rejected()
@@ -59,5 +77,14 @@ public class HabitValidatorTests
 
         Assert.Equal(HabitErrorKind.ValidationFailed, ex.Kind);
         Assert.Equal(HabitTexts.NameTooShort, ex.FieldErrors["Name"]);
+    }
+
+    [Fact]
+    public void Validate_BadGoal_CarriesFieldError()
+    {
+        var ex = Assert.Throws<HabitException>(() =>
+            HabitValidator.Validate(TestData.Request(goal: 0)));
+
+        Assert.Equal(HabitTexts.BadGoal, ex.FieldErrors["GoalDays"]);
     }
 }

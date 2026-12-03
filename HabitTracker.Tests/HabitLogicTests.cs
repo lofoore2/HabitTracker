@@ -21,6 +21,7 @@ public class HabitLogicTests
     [InlineData(25, "25 дней")]
     [InlineData(101, "101 день")]
     [InlineData(111, "111 дней")]
+    [InlineData(365, "365 дней")]
     public void DaysText_Declension(int n, string expected)
         => Assert.Equal(expected, HabitTexts.DaysText(n));
 
@@ -28,9 +29,45 @@ public class HabitLogicTests
     [Fact]
     public void Catalogs_UnknownKey_ReturnsDefault()
     {
-        Assert.Equal("📚", HabitIcons.GetGlyph("???"));
-        Assert.Equal("#2563EB", HabitColors.GetHex("???"));
+        Assert.Equal(HabitIcons.GetGlyph(HabitIcons.Default),
+            HabitIcons.GetGlyph("__нет_такого_ключа__"));
+        Assert.Equal(HabitColors.GetHex(HabitColors.Default),
+            HabitColors.GetHex("__нет_такого_ключа__"));
     }
+
+    [Fact]
+    public void Catalogs_EveryKeyResolvesToItsOwnValue()
+    {
+        foreach (var item in HabitIcons.All)
+            Assert.Equal(item.Glyph, HabitIcons.GetGlyph(item.Key));
+
+        foreach (var item in HabitColors.All)
+            Assert.Equal(item.Hex, HabitColors.GetHex(item.Key));
+
+        Assert.Equal(HabitIcons.All.Count, HabitIcons.Options.Count);
+        Assert.Equal(HabitColors.All.Count, HabitColors.Options.Count);
+    }
+
+    // ---- Цель ----
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(365, true)]
+    [InlineData(0, false)]
+    [InlineData(366, false)]
+    public void Goals_IsValid(int days, bool expected)
+        => Assert.Equal(expected, HabitGoals.IsValid(days));
+
+    [Theory]
+    [InlineData(-5, 1)]
+    [InlineData(0, 1)]
+    [InlineData(45, 45)]
+    [InlineData(999, 365)]
+    public void Goals_Clamp(int input, int expected)
+        => Assert.Equal(expected, HabitGoals.Clamp(input));
+
+    [Fact]
+    public void Goals_DefaultIsInsideRange()
+        => Assert.True(HabitGoals.IsValid(HabitGoals.Default));
 
     // ---- Сортировка ----
     [Fact]
@@ -83,6 +120,15 @@ public class HabitLogicTests
         Assert.Equal(21, stats.LongestCurrentStreak);
         Assert.Equal(21, stats.LongestEverStreak);
         Assert.Equal(new[] { "B", "A", "C" }, stats.Rows.Select(r => r.Name));
+    }
+
+    [Fact]
+    public void Statistics_CustomGoal_CountsCorrectly()
+    {
+        var habits = new[] { TestData.Habit("A", goal: 45, current: 45, best: 45, last: Today) };
+        var stats = HabitStatisticsCalculator.Calculate(habits, Today);
+        Assert.Equal(1, stats.GoalsReached);
+        Assert.Equal(100, stats.AverageProgressPercent);
     }
 
     [Fact]

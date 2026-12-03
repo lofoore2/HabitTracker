@@ -8,67 +8,111 @@
              Shell.TabBarIsVisible="False"
              Style="{StaticResource PageStyle}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="8">
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+            <Label Text="Новая привычка" Style="{StaticResource PageHeaderLabelStyle}" />
+        </Grid>
+    </Shell.TitleView>
 
-            <Label Text="Название *" Style="{StaticResource SecondaryLabelStyle}" />
-            <Entry x:Name="NameEntry" Text="{Binding Name}" MaxLength="50" ReturnType="Next"
-                   Placeholder="Например: Пить воду" Style="{StaticResource EntryStyle}" />
-            <Label Text="{Binding NameCounter}" Style="{StaticResource SecondaryLabelStyle}" />
-            <Label Text="{Binding NameError}" Style="{StaticResource ErrorLabelStyle}"
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="10">
+
+            <Border Style="{StaticResource HeroRuleStyle}" />
+
+            <Label Text="название" Style="{StaticResource BodyLabelStyle}" />
+            <Entry x:Name="NameEntry"
+                   Text="{Binding Name}"
+                   MaxLength="50"
+                   Placeholder="читать книгу?"
+                   Style="{StaticResource EntryStyle}" />
+            <Label Text="{Binding NameError}"
+                   Style="{StaticResource ErrorLabelStyle}"
                    IsVisible="{Binding HasNameError}" />
 
-            <Label Text="Описание" Style="{StaticResource SecondaryLabelStyle}" />
-            <Editor Text="{Binding Description}" MaxLength="200" AutoSize="TextChanges"
-                    Placeholder="Необязательно" Style="{StaticResource EditorStyle}" />
-            <Label Text="{Binding DescriptionCounter}" Style="{StaticResource SecondaryLabelStyle}" />
-            <Label Text="{Binding DescriptionError}" Style="{StaticResource ErrorLabelStyle}"
+            <Label Text="доп описание привычки" Style="{StaticResource BodyLabelStyle}" />
+            <Editor Text="{Binding Description}"
+                    MaxLength="200"
+                    HeightRequest="80"
+                    Placeholder="необязательно"
+                    Style="{StaticResource EditorStyle}" />
+            <Label Text="{Binding DescriptionError}"
+                   Style="{StaticResource ErrorLabelStyle}"
                    IsVisible="{Binding HasDescriptionError}" />
 
-            <!-- x:DataType="{x:Null}" — ItemDisplayBinding работает с элементом списка,
-                 а не с ViewModel страницы; отключаем компилируемые привязки для Picker -->
-            <Label Text="Иконка" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="аватарка" Style="{StaticResource BodyLabelStyle}" />
             <Picker x:DataType="{x:Null}"
-                    ItemsSource="{Binding Icons}" SelectedItem="{Binding SelectedIcon}"
-                    ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
+                    ItemsSource="{Binding Icons}"
+                    SelectedItem="{Binding SelectedIcon}"
+                    ItemDisplayBinding="{Binding Title}"
+                    Style="{StaticResource PickerStyle}" />
 
-            <Label Text="Цвет" Style="{StaticResource SecondaryLabelStyle}" />
-            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <Picker x:DataType="{x:Null}"
-                        ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}"
-                        ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
-                <Border Grid.Column="1" WidthRequest="28" HeightRequest="28" StrokeThickness="0"
-                        StrokeShape="RoundRectangle 14" VerticalOptions="Center"
-                        BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}" />
-            </Grid>
-
-            <Label Text="Цель" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="цвет" Style="{StaticResource BodyLabelStyle}" />
             <Picker x:DataType="{x:Null}"
-                    ItemsSource="{Binding Goals}" SelectedItem="{Binding SelectedGoal}"
-                    ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
+                    ItemsSource="{Binding Colors}"
+                    SelectedItem="{Binding SelectedColor}"
+                    ItemDisplayBinding="{Binding Title}"
+                    Style="{StaticResource PickerStyle}" />
 
-            <Label Text="Предпросмотр" Style="{StaticResource SecondaryLabelStyle}" />
-            <Border Style="{StaticResource HabitCardStyle}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                    <Border Style="{StaticResource IconCircleStyle}"
-                            BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}">
-                        <Label Text="{Binding PreviewGlyph}" FontSize="24"
-                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
-                    </Border>
-                    <VerticalStackLayout Grid.Column="1" Spacing="4">
-                        <Label Text="{Binding PreviewName}" Style="{StaticResource TitleLabelStyle}" />
-                        <Label Text="Серия: 0 дней" Style="{StaticResource SecondaryLabelStyle}" />
-                    </VerticalStackLayout>
-                </Grid>
-            </Border>
+            
+            <Label Text="цель, дней подряд" Style="{StaticResource BodyLabelStyle}" />
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="−" Style="{StaticResource StepButtonStyle}"
+                        Command="{Binding StepGoalCommand}" CommandParameter="-"
+                        SemanticProperties.Description="уменьшить цель на один день" />
+                <Entry Text="{Binding GoalText}"
+                       Keyboard="Numeric"
+                       MaxLength="3"
+                       ReturnType="Done"
+                       Style="{StaticResource GoalEntryStyle}"
+                       SemanticProperties.Description="Число дней цели" />
+                <Button Text="+" Style="{StaticResource StepButtonStyle}"
+                        Command="{Binding StepGoalCommand}" CommandParameter="+"
+                        SemanticProperties.Description="Увеличить цель на один день" />
+                <Label Text="{Binding GoalLabel}" Style="{StaticResource SecondaryLabelStyle}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
-                <Button Text="Отмена" Style="{StaticResource SecondaryButtonStyle}"
+            <FlexLayout Wrap="Wrap" Direction="Row" AlignItems="Center"
+                        BindableLayout.ItemsSource="{Binding Presets}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GoalPreset">
+                        <Button Text="{Binding Label}"
+                                Style="{StaticResource ChipButtonStyle}"
+                                Margin="0,0,6,6"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AddHabitViewModel}}, Path=SelectPresetCommand}"
+                                CommandParameter="{Binding .}"
+                                SemanticProperties.Description="Выбрать цель в днях">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsActive}" Value="True">
+                                    <Setter Property="BackgroundColor"
+                                            Value="{AppThemeBinding Light={StaticResource AppChipActiveColor},
+                                                                    Dark={StaticResource AppChipActiveColorDark}}" />
+                                    <Setter Property="BorderColor"
+                                            Value="{AppThemeBinding Light={StaticResource AppChipActiveColor},
+                                                                    Dark={StaticResource AppChipActiveColorDark}}" />
+                                    <Setter Property="TextColor"
+                                            Value="{AppThemeBinding Light={StaticResource AppOnPrimaryColor},
+                                                                    Dark={StaticResource AppOnPrimaryColorDark}}" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </FlexLayout>
+
+            <Label Text="{Binding GoalRangeHint}" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="{Binding GoalError}" Style="{StaticResource ErrorLabelStyle}"
+                   IsVisible="{Binding HasGoalError}" />
+
+         
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,12,0,0">
+                <Button Text="Отмена" Style="{StaticResource SmallSecondaryButtonStyle}"
                         Command="{Binding CancelCommand}" />
-                <Button Grid.Column="1" Text="Сохранить" Style="{StaticResource PrimaryButtonStyle}"
+                <Button Text="Сохранить" Style="{StaticResource SmallButtonStyle}"
                         Command="{Binding SaveCommand}" />
-            </Grid>
-            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+            </HorizontalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

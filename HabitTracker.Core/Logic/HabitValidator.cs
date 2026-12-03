@@ -34,7 +34,7 @@ public static class HabitValidator
             errors["IconKey"] = HabitTexts.BadIcon;
         if (!HabitColors.All.Any(c => c.Key == request.ColorKey))
             errors["ColorKey"] = HabitTexts.BadColor;
-        if (!HabitGoals.All.Contains(request.GoalDays))
+        if (!HabitGoals.IsValid(request.GoalDays))
             errors["GoalDays"] = HabitTexts.BadGoal;
 
         if (errors.Count > 0)

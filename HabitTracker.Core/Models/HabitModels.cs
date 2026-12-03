@@ -1,7 +1,11 @@
 namespace HabitTracker.Core;
 
 
-public sealed record NewHabit(string Name, string Description, string IconKey, string ColorKey, int GoalDays);
+public sealed record NewHabit(string Name,
+    string Description,
+    string IconKey,
+    string ColorKey,
+    int GoalDays);
 
 
 public sealed record PickerOption(string Key, string Title);
@@ -28,9 +32,9 @@ public sealed record HabitProgressRow(
 
 public sealed record HabitStatistics(
     int TotalHabits,
-    int DoneToday,
-    int GoalsReached,
-    double AverageProgressPercent,
-    int LongestCurrentStreak,
-    int LongestEverStreak,
+    int DoneToday,                  // отмечено сегодня
+    int GoalsReached,               // привычек, у которых цель достигнута
+    double AverageProgressPercent,  // среднее по привычкам, 0..100, округление до 1 знака
+    int LongestCurrentStreak,       // максимальная эффективная серия
+    int LongestEverStreak,          // максимальное значение BestStreak
     IReadOnlyList<HabitProgressRow> Rows);

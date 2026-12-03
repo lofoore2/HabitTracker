@@ -13,22 +13,22 @@ public partial class HabitsPage : ContentPage
         BindingContext = viewModel;
     }
 
-    // Страница вкладки переиспользуется, поэтому данные читаем при каждом показе
+    
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         if (Window is not null)
             Window.Resumed += OnWindowResumed;
-        await _viewModel.LoadAsync();     // метод защищён RunSafeAsync
+        await _viewModel.LoadAsync();     
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
         if (Window is not null)
-            Window.Resumed -= OnWindowResumed;   // отписка обязательна
+            Window.Resumed -= OnWindowResumed;   
     }
 
-    // Возврат из фона: могла смениться дата
+    
     private async void OnWindowResumed(object? sender, EventArgs e) => await _viewModel.LoadAsync();
 }

@@ -30,6 +30,8 @@ public class StatisticsViewModel : PageViewModel
     public string EverRecordText => $"Рекорд за всё время: {HabitTexts.DaysText(_stats.LongestEverStreak)}";
     public IReadOnlyList<HabitProgressRow> Rows => _stats.Rows;
     public bool HasData => _stats.TotalHabits > 0;
+    public bool IsEmpty => !IsLoading && !HasError && _stats.TotalHabits == 0;
+    public string EmptyText => HabitTexts.EmptyStats;
 
     public ICommand LoadCommand => _loadCommand;
     public ICommand AddCommand => _addCommand;
@@ -37,13 +39,14 @@ public class StatisticsViewModel : PageViewModel
     public async Task RefreshAsync()
     {
         IsLoading = true;
+        OnPropertyChanged(nameof(IsEmpty));
         await RunSafeAsync(async () =>
         {
             _stats = await _service.GetStatisticsAsync();
-            
             OnPropertyChanged(string.Empty);
         }, HabitTexts.LoadFailed);
         IsLoading = false;
+        OnPropertyChanged(nameof(IsEmpty));
     }
 
     private async Task AddAsync()

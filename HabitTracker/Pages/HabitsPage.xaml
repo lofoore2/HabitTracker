@@ -7,43 +7,43 @@
              Title="Привычки"
              Style="{StaticResource PageStyle}">
 
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="+ Привычка" Command="{Binding AddCommand}"
-                     SemanticProperties.Description="Добавить привычку" />
-    </ContentPage.ToolbarItems>
+    <Shell.TitleView>
+        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
+            <Label Text="Привычки" Style="{StaticResource PageHeaderLabelStyle}" />
+        </Grid>
+    </Shell.TitleView>
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="8"
           Padding="{StaticResource PagePadding}">
 
-        <Border Grid.Row="0" Style="{StaticResource ErrorBannerStyle}" IsVisible="{Binding HasError}">
+        <Border Grid.Row="0" Style="{StaticResource HeroRuleStyle}" />
+
+        <Border Grid.Row="1" Style="{StaticResource ErrorBannerStyle}" IsVisible="{Binding HasError}">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabelStyle}"
                        VerticalOptions="Center" />
-                <Button Grid.Column="1" Text="Повторить" Style="{StaticResource SecondaryButtonStyle}"
-                        Command="{Binding LoadCommand}"
+                <Button Grid.Column="1" Text="Повторить" Style="{StaticResource SmallSecondaryButtonStyle}"
+                        WidthRequest="120" Command="{Binding LoadCommand}"
                         SemanticProperties.Description="Повторить загрузку" />
             </Grid>
         </Border>
 
-        <Label Grid.Row="1" Text="{Binding SummaryText}" Style="{StaticResource SecondaryLabelStyle}"
-               IsVisible="{Binding HasSummary}" />
-        <Label Grid.Row="2" Text="{Binding StatusMessage}" Style="{StaticResource StatusLabelStyle}"
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Label Text="{Binding SummaryText}" Style="{StaticResource SecondaryLabelStyle}"
+                   IsVisible="{Binding HasSummary}" VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="новая привычка"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Padding="18,0" HeightRequest="{StaticResource MinTouchSize}"
+                    Command="{Binding AddCommand}"
+                    SemanticProperties.Description="Создать новую привычку" />
+        </Grid>
+
+        <Label Grid.Row="3" Text="{Binding StatusMessage}" Style="{StaticResource StatusLabelStyle}"
                IsVisible="{Binding HasStatus}" />
 
-        <RefreshView Grid.Row="3" IsRefreshing="{Binding IsLoading, Mode=OneWay}"
+        <RefreshView Grid.Row="4" IsRefreshing="{Binding IsLoading, Mode=OneWay}"
                      Command="{Binding LoadCommand}">
             <CollectionView ItemsSource="{Binding Habits}" SelectionMode="None">
-
-                <CollectionView.EmptyView>
-                    <VerticalStackLayout Spacing="12" VerticalOptions="Center">
-                        <Label Text="🌱" FontSize="64" HorizontalOptions="Center" />
-                        <Label Text="Привычек пока нет. Добавьте первую!"
-                               Style="{StaticResource BodyLabelStyle}" HorizontalTextAlignment="Center" />
-                        <Button Text="Добавить первую привычку" Style="{StaticResource PrimaryButtonStyle}"
-                                Command="{Binding AddCommand}" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                </CollectionView.EmptyView>
-
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="vm:HabitCardModel">
                         <SwipeView>
@@ -56,39 +56,67 @@
                             </SwipeView.RightItems>
 
                             <Border Style="{StaticResource HabitCardStyle}">
-                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                                    <Border Style="{StaticResource IconCircleStyle}" VerticalOptions="Start"
+                                <Grid ColumnDefinitions="4,Auto,*,Auto"
+                                      RowDefinitions="Auto,Auto,Auto"
+                                      ColumnSpacing="12" RowSpacing="6">
+
+                                    <BoxView Grid.Column="0" Grid.Row="0" Grid.RowSpan="3"
+                                             WidthRequest="{StaticResource AccentBarWidth}"
+                                             CornerRadius="2" VerticalOptions="Fill"
+                                             Color="{Binding ColorHex, Converter={StaticResource HexToColor}}" />
+
+                                    <Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="3"
+                                            Style="{StaticResource IconCircleStyle}"
+                                            VerticalOptions="Start"
                                             BackgroundColor="{Binding ColorHex, Converter={StaticResource HexToColor}}">
                                         <Label Text="{Binding Glyph}" FontSize="24"
-                                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                               HorizontalTextAlignment="Center"
+                                               VerticalTextAlignment="Center" />
                                     </Border>
 
-                                    <VerticalStackLayout Grid.Column="1" Spacing="6">
-                                        <Label Text="{Binding Name}" Style="{StaticResource TitleLabelStyle}" />
-                                        <Label Text="{Binding StreakText}" Style="{StaticResource SecondaryLabelStyle}" />
+                                    <Label Grid.Row="0" Grid.Column="2"
+                                           Text="{Binding Name}"
+                                           Style="{StaticResource CardTitleLabelStyle}"
+                                           LineBreakMode="TailTruncation"
+                                           VerticalOptions="Center" />
 
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                            <ProgressBar Progress="{Binding Progress}" VerticalOptions="Center"
-                                                ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
-                                                SemanticProperties.Description="Прогресс до цели" />
-                                            <Label Grid.Column="1" Text="{Binding ProgressText}"
-                                                   Style="{StaticResource SecondaryLabelStyle}" VerticalOptions="Center" />
-                                        </Grid>
+                                    <Button Grid.Row="0" Grid.Column="3" Text="🗑"
+                                            Style="{StaticResource CardDeleteButtonStyle}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}"
+                                            SemanticProperties.Description="Удалить привычку" />
 
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                            <Button Text="{Binding ButtonText}" IsEnabled="{Binding CanMark}"
-                                                    Style="{StaticResource PrimaryButtonStyle}"
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=MarkCommand}"
-                                                    CommandParameter="{Binding .}"
-                                                    SemanticProperties.Description="Отметить привычку выполненной сегодня" />
-                                            <Button Grid.Column="1" Text="🗑"
-                                                    Style="{StaticResource DangerButtonStyle}"
-                                                    WidthRequest="{StaticResource MinTouchSize}" Padding="0"
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=DeleteCommand}"
-                                                    CommandParameter="{Binding .}"
-                                                    SemanticProperties.Description="Удалить привычку" />
-                                        </Grid>
-                                    </VerticalStackLayout>
+                                    <Border Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2"
+                                            Style="{StaticResource StreakChipStyle}">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border"
+                                                         Binding="{Binding IsStreakBroken}" Value="True">
+                                                <Setter Property="BackgroundColor"
+                                                        Value="{AppThemeBinding Light={StaticResource AppErrorBackgroundColor},
+                                                                                Dark={StaticResource AppErrorBackgroundColorDark}}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label Text="{Binding StreakText}"
+                                               Style="{StaticResource SecondaryLabelStyle}" />
+                                    </Border>
+
+                                    <Grid Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2"
+                                          ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+                                        <ProgressBar Grid.Column="0"
+                                                     Style="{StaticResource MiniProgressStyle}"
+                                                     Progress="{Binding Progress}"
+                                                     ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                                     SemanticProperties.Description="Прогресс до цели" />
+                                        <Label Grid.Column="1" Text="{Binding ProgressText}"
+                                               Style="{StaticResource SecondaryLabelStyle}"
+                                               VerticalOptions="Center" />
+                                        <Button Grid.Column="3" Text="{Binding ButtonText}"
+                                                IsEnabled="{Binding CanMark}"
+                                                Style="{StaticResource SmallActionButtonStyle}"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HabitsViewModel}}, Path=MarkCommand}"
+                                                CommandParameter="{Binding .}"
+                                                SemanticProperties.Description="Отметить привычку выполненной сегодня" />
+                                    </Grid>
                                 </Grid>
                             </Border>
                         </SwipeView>
@@ -96,5 +124,23 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
         </RefreshView>
+
+        <!-- когда пусто -->
+        <Border Grid.Row="4" Style="{StaticResource EmptyPanelStyle}"
+                IsVisible="{Binding IsEmpty}">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="🙈" FontSize="{StaticResource EmptyGlyphSize}"
+                       HorizontalTextAlignment="Center" />
+                <Label Text="{Binding EmptyText}" Style="{StaticResource EmptyTitleStyle}" />
+                <Label Text="и каждый день заходи отмечай привычку"
+                       Style="{StaticResource SecondaryLabelStyle}"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="добавить"
+                        Style="{StaticResource SmallSecondaryButtonStyle}"
+                        Command="{Binding AddCommand}"
+                        HorizontalOptions="Center"
+                        SemanticProperties.Description="Добавить привычку" />
+            </VerticalStackLayout>
+        </Border>
     </Grid>
 </ContentPage>

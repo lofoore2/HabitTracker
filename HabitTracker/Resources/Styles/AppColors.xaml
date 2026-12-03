@@ -1,27 +1,66 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    <Color x:Key="AppPrimaryColor">#3949AB</Color>
+
+    
+    <Color x:Key="AppPrimaryColor">#4F46E5</Color>
+    <Color x:Key="AppInkColor">#141A33</Color>
     <Color x:Key="AppTextColor">#1F2937</Color>
     <Color x:Key="AppMutedTextColor">#5B6472</Color>
     <Color x:Key="AppOnPrimaryColor">#FFFFFF</Color>
-    <Color x:Key="AppBackgroundColor">#F4F6FB</Color>
+    <Color x:Key="AppBackgroundColor">#F2F4FB</Color>
     <Color x:Key="AppCardColor">#FFFFFF</Color>
-    <Color x:Key="AppBorderColor">#D5DBE8</Color>
+    <Color x:Key="AppBorderColor">#D9DEEE</Color>
+    <Color x:Key="AppChipColor">#EEF0FA</Color>
+    <Color x:Key="AppChipActiveColor">#4F46E5</Color>
+    <Color x:Key="AppScrimColor">#66141A33</Color>
+
+    
+    <Color x:Key="AppFireColor">#F97316</Color>
+    <Color x:Key="AppAcidColor">#22C55E</Color>
+    <Color x:Key="AppMagentaColor">#DB2777</Color>
+    <Color x:Key="AppAmberColor">#F59E0B</Color>
+    <Color x:Key="AppInfoColor">#0EA5E9</Color>
+
+    
+    <Color x:Key="AppSuccessColor">#15803D</Color>
+    <Color x:Key="AppWarningColor">#B45309</Color>
+    <Color x:Key="AppDangerColor">#E11D48</Color>
     <Color x:Key="AppErrorColor">#B91C1C</Color>
     <Color x:Key="AppErrorBackgroundColor">#FEE2E2</Color>
-    <Color x:Key="AppSuccessColor">#15803D</Color>
-    <Color x:Key="AppDangerColor">#DC2626</Color>
 
-    <!-- Тёмная тема -->
+   
     <Color x:Key="AppPrimaryColorDark">#8C9EFF</Color>
+    <Color x:Key="AppInkColorDark">#F4F6FF</Color>
     <Color x:Key="AppTextColorDark">#F1F5F9</Color>
     <Color x:Key="AppMutedTextColorDark">#A8B3C7</Color>
     <Color x:Key="AppOnPrimaryColorDark">#10162B</Color>
-    <Color x:Key="AppBackgroundColorDark">#121826</Color>
-    <Color x:Key="AppCardColorDark">#1E2638</Color>
-    <Color x:Key="AppBorderColorDark">#34405A</Color>
+    <Color x:Key="AppBackgroundColorDark">#0E1220</Color>
+    <Color x:Key="AppCardColorDark">#1B2136</Color>
+    <Color x:Key="AppBorderColorDark">#333E5C</Color>
+    <Color x:Key="AppChipColorDark">#252D48</Color>
+    <Color x:Key="AppChipActiveColorDark">#8C9EFF</Color>
+    <Color x:Key="AppSuccessColorDark">#86EFAC</Color>
+    <Color x:Key="AppWarningColorDark">#FCD34D</Color>
     <Color x:Key="AppErrorColorDark">#FCA5A5</Color>
     <Color x:Key="AppErrorBackgroundColorDark">#450A0A</Color>
-    <Color x:Key="AppSuccessColorDark">#86EFAC</Color>
+    
+    <LinearGradientBrush x:Key="AppHeroBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#4F46E5" Offset="0.0" />
+        <GradientStop Color="#7C3AED" Offset="0.35" />
+        <GradientStop Color="#DB2777" Offset="0.68" />
+        <GradientStop Color="#F97316" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AppEmptyBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EEF0FA" Offset="0.0" />
+        <GradientStop Color="#FDF2F8" Offset="0.55" />
+        <GradientStop Color="#FFF7ED" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AppEmptyBrushDark" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1B2136" Offset="0.0" />
+        <GradientStop Color="#2A1E3A" Offset="0.55" />
+        <GradientStop Color="#33240F" Offset="1.0" />
+    </LinearGradientBrush>
 </ResourceDictionary>

@@ -2,7 +2,7 @@ using HabitTracker.Core;
 
 namespace HabitTracker.ViewModels;
 
-// Карточка — вычисленное представление Habit на сегодняшнюю дату
+
 public class HabitCardModel : BaseViewModel
 {
     private int _effectiveStreak;
@@ -64,7 +64,7 @@ public class HabitCardModel : BaseViewModel
         }
     }
 
-    // Занятость своя у каждой карточки: иначе блокировались бы все кнопки сразу
+    
     public bool IsBusy
     {
         get => _isBusy;
@@ -76,10 +76,12 @@ public class HabitCardModel : BaseViewModel
     }
 
     public double Progress => HabitRules.Progress(EffectiveStreak, GoalDays);
-    public string ProgressText => $"{EffectiveStreak} из {GoalDays} дн.";
+    public string ProgressText => $"{EffectiveStreak} из {GoalDays}";
     public bool IsGoalReached => EffectiveStreak >= GoalDays;
     public bool CanMark => !IsDoneToday && !IsBusy;
-    public string ButtonText => IsDoneToday ? "Выполнено сегодня ✓" : "Отметить сегодня";
+
+   
+    public string ButtonText => IsDoneToday ? "Сделано ☠︎" : "Отметится";
 
     public string StreakText => IsStreakBroken
         ? HabitTexts.StreakBroken
