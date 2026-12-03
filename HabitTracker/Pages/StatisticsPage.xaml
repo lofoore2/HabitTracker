@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             xmlns:core="clr-namespace:HabitTracker.Core;assembly=HabitTracker.Core"
+             x:Class="HabitTracker.Pages.StatisticsPage"
+             x:DataType="vm:StatisticsViewModel"
+             Title="Статистика"
+             Style="{StaticResource PageStyle}">
+
+    <Grid RowDefinitions="Auto,*" Padding="{StaticResource PagePadding}">
+        <Border Style="{StaticResource ErrorBannerStyle}" IsVisible="{Binding HasError}">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabelStyle}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Повторить" Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding LoadCommand}" />
+            </Grid>
+        </Border>
+
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsLoading, Mode=OneWay}"
+                     Command="{Binding LoadCommand}">
+            <ScrollView>
+                <VerticalStackLayout Spacing="8">
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" IsVisible="{Binding HasData}">
+                        <Border Style="{StaticResource HabitCardStyle}">
+                            <VerticalStackLayout>
+                                <Label Text="Привычек" Style="{StaticResource SecondaryLabelStyle}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding TotalHabits}" Style="{StaticResource TitleLabelStyle}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource HabitCardStyle}">
+                            <VerticalStackLayout>
+                                <Label Text="Сегодня" Style="{StaticResource SecondaryLabelStyle}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding DoneTodayText}" Style="{StaticResource TitleLabelStyle}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource HabitCardStyle}">
+                            <VerticalStackLayout>
+                                <Label Text="Цель достигнута" Style="{StaticResource SecondaryLabelStyle}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding GoalsReached}" Style="{StaticResource TitleLabelStyle}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+
+                    <VerticalStackLayout IsVisible="{Binding HasData}" Spacing="4">
+                        <Label Text="{Binding AverageText}" Style="{StaticResource BodyLabelStyle}" />
+                        <Label Text="{Binding CurrentRecordText}" Style="{StaticResource BodyLabelStyle}" />
+                        <Label Text="{Binding EverRecordText}" Style="{StaticResource BodyLabelStyle}" />
+                    </VerticalStackLayout>
+
+                    <CollectionView ItemsSource="{Binding Rows}" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Spacing="12" Margin="0,32">
+                                <Label Text="📊" FontSize="64" HorizontalOptions="Center" />
+                                <Label Text="Нет данных для статистики. Добавьте первую привычку"
+                                       Style="{StaticResource BodyLabelStyle}" HorizontalTextAlignment="Center" />
+                                <Button Text="Добавить привычку" Style="{StaticResource PrimaryButtonStyle}"
+                                        Command="{Binding AddCommand}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="core:HabitProgressRow">
+                                <Border Style="{StaticResource HabitCardStyle}">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+                                            <Label Text="{Binding Glyph}" FontSize="20" />
+                                            <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource BodyLabelStyle}" />
+                                            <Label Grid.Column="2" Text="{Binding ProgressText}" Style="{StaticResource SecondaryLabelStyle}" />
+                                            <Label Grid.Column="3" Text="{Binding PercentText}" Style="{StaticResource SecondaryLabelStyle}" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                            <ProgressBar Progress="{Binding Progress}" VerticalOptions="Center"
+                                                ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                                SemanticProperties.Description="Прогресс привычки" />
+                                            <Label Grid.Column="1" Text="🏆" IsVisible="{Binding IsGoalReached}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

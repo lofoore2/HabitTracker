@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             x:Class="HabitTracker.Pages.AddHabitPage"
+             x:DataType="vm:AddHabitViewModel"
+             Title="Новая привычка"
+             Shell.TabBarIsVisible="False"
+             Style="{StaticResource PageStyle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="8">
+
+            <Label Text="Название *" Style="{StaticResource SecondaryLabelStyle}" />
+            <Entry x:Name="NameEntry" Text="{Binding Name}" MaxLength="50" ReturnType="Next"
+                   Placeholder="Например: Пить воду" Style="{StaticResource EntryStyle}" />
+            <Label Text="{Binding NameCounter}" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="{Binding NameError}" Style="{StaticResource ErrorLabelStyle}"
+                   IsVisible="{Binding HasNameError}" />
+
+            <Label Text="Описание" Style="{StaticResource SecondaryLabelStyle}" />
+            <Editor Text="{Binding Description}" MaxLength="200" AutoSize="TextChanges"
+                    Placeholder="Необязательно" Style="{StaticResource EditorStyle}" />
+            <Label Text="{Binding DescriptionCounter}" Style="{StaticResource SecondaryLabelStyle}" />
+            <Label Text="{Binding DescriptionError}" Style="{StaticResource ErrorLabelStyle}"
+                   IsVisible="{Binding HasDescriptionError}" />
+
+            <!-- x:DataType="{x:Null}" — ItemDisplayBinding работает с элементом списка,
+                 а не с ViewModel страницы; отключаем компилируемые привязки для Picker -->
+            <Label Text="Иконка" Style="{StaticResource SecondaryLabelStyle}" />
+            <Picker x:DataType="{x:Null}"
+                    ItemsSource="{Binding Icons}" SelectedItem="{Binding SelectedIcon}"
+                    ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
+
+            <Label Text="Цвет" Style="{StaticResource SecondaryLabelStyle}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Picker x:DataType="{x:Null}"
+                        ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}"
+                        ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
+                <Border Grid.Column="1" WidthRequest="28" HeightRequest="28" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 14" VerticalOptions="Center"
+                        BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}" />
+            </Grid>
+
+            <Label Text="Цель" Style="{StaticResource SecondaryLabelStyle}" />
+            <Picker x:DataType="{x:Null}"
+                    ItemsSource="{Binding Goals}" SelectedItem="{Binding SelectedGoal}"
+                    ItemDisplayBinding="{Binding Title}" Style="{StaticResource PickerStyle}" />
+
+            <Label Text="Предпросмотр" Style="{StaticResource SecondaryLabelStyle}" />
+            <Border Style="{StaticResource HabitCardStyle}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Style="{StaticResource IconCircleStyle}"
+                            BackgroundColor="{Binding PreviewColorHex, Converter={StaticResource HexToColor}}">
+                        <Label Text="{Binding PreviewGlyph}" FontSize="24"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{Binding PreviewName}" Style="{StaticResource TitleLabelStyle}" />
+                        <Label Text="Серия: 0 дней" Style="{StaticResource SecondaryLabelStyle}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+                <Button Text="Отмена" Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{Binding CancelCommand}" />
+                <Button Grid.Column="1" Text="Сохранить" Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding SaveCommand}" />
+            </Grid>
+            <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
